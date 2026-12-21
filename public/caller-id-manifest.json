@@ -1,0 +1,51 @@
+{
+  "manifestVersion": "1.0",
+  "product": "Zentrix Cyber Shield AI — Spam Caller Identity Manifest",
+  "publisher": "Zentrix Digital Solutions",
+  "description": "Reference integration manifest for native Android CallScreeningService and iOS CallKit Call Directory Extension synced to Zentrix Cyber Shield AI backend.",
+  "webAppManifest": "/manifest.webmanifest",
+  "privacyPolicy": {
+    "rawNumberStorage": false,
+    "hashingAlgorithm": "SHA-256",
+    "maskedDisplayFormat": "+CC XX••••XXXX",
+    "contactBookUpload": false,
+    "callAudioRecording": false
+  },
+  "androidIntegration": {
+    "requiredRole": "android.app.role.CALL_SCREENING",
+    "serviceClass": "com.zentrix.cybershield.ZentrixCallScreeningService",
+    "permissions": [
+      "android.permission.READ_PHONE_STATE",
+      "android.permission.READ_CALL_LOG",
+      "android.permission.INTERNET"
+    ],
+    "intentFilter": "android.telecom.CallScreeningService",
+    "lookupEndpoint": "/api/callers/lookup"
+  },
+  "iosIntegration": {
+    "extensionType": "CXCallDirectoryProvider",
+    "framework": "CallKit",
+    "capabilities": ["com.apple.developer.callkit.directory-extension"],
+    "syncMode": "incremental_hashed_blocklist",
+    "lookupEndpoint": "/api/callers"
+  },
+  "numberingSeriesRules": {
+    "IN": [
+      { "prefix": "+91140", "classification": "TRAI Registered Promotional Telemarketer" },
+      { "prefix": "+91160", "classification": "TRAI Transactional / Financial Service Series" },
+      { "prefix": "+911800", "classification": "Toll-Free Enterprise Helpline" },
+      { "prefix": "+911860", "classification": "Shared-Cost Enterprise Helpline" }
+    ]
+  },
+  "supportedCategories": [
+    "bank_kyc_scam",
+    "telemarketer",
+    "robocall",
+    "courier_scam",
+    "loan_harassment",
+    "job_scam",
+    "verified_business",
+    "personal",
+    "unknown"
+  ]
+}

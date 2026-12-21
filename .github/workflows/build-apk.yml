@@ -1,0 +1,115 @@
+name: Build Native Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies and build web app
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: npm install && npm run build
+
+      - name: Setup Java 21 (Temurin — required by Capacitor 9 Android)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Initialize or sync Capacitor Android platform
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Inject native-android-src files and configure Kotlin/BuildConfig
+        env:
+          SUPABASE_URL_VAL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_KEY_VAL: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+
+            const srcRoot = "native-android-src";
+            const dstRoot = "android/app/src/main";
+
+            // 1. Copy AndroidManifest.xml and res/values/strings.xml
+            fs.copyFileSync(path.join(srcRoot, "AndroidManifest.xml"), path.join(dstRoot, "AndroidManifest.xml"));
+            fs.mkdirSync(path.join(dstRoot, "res/values"), { recursive: true });
+            fs.copyFileSync(path.join(srcRoot, "res/values/strings.xml"), path.join(dstRoot, "res/values/strings.xml"));
+
+            // 2. Copy Kotlin sources and remove template MainActivity.java to avoid duplicate class
+            const pkgDir = path.join(dstRoot, "java/com/zentrix/cybershield");
+            fs.mkdirSync(pkgDir, { recursive: true });
+            const dupJava = path.join(pkgDir, "MainActivity.java");
+            if (fs.existsSync(dupJava)) fs.unlinkSync(dupJava);
+            fs.copyFileSync(path.join(srcRoot, "java/com/zentrix/cybershield/CyberShieldCallScreeningService.kt"), path.join(pkgDir, "CyberShieldCallScreeningService.kt"));
+            fs.copyFileSync(path.join(srcRoot, "java/com/zentrix/cybershield/MainActivity.kt"), path.join(pkgDir, "MainActivity.kt"));
+
+            // 3. Enable Kotlin Gradle plugin in android/build.gradle if absent
+            const rootGradlePath = "android/build.gradle";
+            let rootGradle = fs.readFileSync(rootGradlePath, "utf8");
+            if (!rootGradle.includes("kotlin-gradle-plugin")) {
+              rootGradle = rootGradle.replace(
+                /classpath\s+[\x27"]com\.android\.tools\.build:gradle:[^\x27"]+[\x27"]/,
+                (m) => `${m}\n        classpath \x27org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.20\x27`
+              );
+              fs.writeFileSync(rootGradlePath, rootGradle);
+            }
+
+            // 4. Patch android/app/build.gradle for Kotlin, Java 21, BuildConfig, and coroutines
+            const gradlePath = "android/app/build.gradle";
+            let gradle = fs.readFileSync(gradlePath, "utf8");
+            if (!gradle.includes("kotlin-android") && !gradle.includes("org.jetbrains.kotlin.android")) {
+              gradle = gradle.replace(
+                /apply plugin: \x27com\.android\.application\x27/,
+                `apply plugin: \x27com.android.application\x27\napply plugin: \x27org.jetbrains.kotlin.android\x27`
+              );
+            }
+            const supaUrl = (process.env.SUPABASE_URL_VAL || "").replace(/"/g, "");
+            const supaKey = (process.env.SUPABASE_KEY_VAL || "").replace(/"/g, "");
+            if (!gradle.includes("buildConfigField \"String\", \"SUPABASE_URL\"")) {
+              gradle = gradle.replace(
+                /defaultConfig\s*\{/,
+                `defaultConfig {\n        buildConfigField "String", "SUPABASE_URL", "\\"${supaUrl}\\""\n        buildConfigField "String", "SUPABASE_ANON_KEY", "\\"${supaKey}\\""`
+              );
+            }
+            if (!gradle.includes("buildFeatures")) {
+              gradle = gradle.replace(
+                /android\s*\{/,
+                `android {\n    buildFeatures {\n        buildConfig true\n    }\n    kotlinOptions {\n        jvmTarget = \x2721\x27\n    }`
+              );
+            }
+            if (!gradle.includes("kotlinx-coroutines-android")) {
+              gradle = gradle.replace(
+                /dependencies\s*\{/,
+                `dependencies {\n    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1"`
+              );
+            }
+            fs.writeFileSync(gradlePath, gradle);
+          '
+
+      - name: Build Debug APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zentrix-CyberShield-Native-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk

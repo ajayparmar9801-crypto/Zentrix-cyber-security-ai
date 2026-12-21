@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zentrix CyberShield AI</string>
+    <string name="title_activity_main">Zentrix CyberShield AI</string>
+    <string name="package_name">com.zentrix.cybershield</string>
+    <string name="custom_url_scheme">com.zentrix.cybershield</string>
+
+    <!--
+      Optional: set your Supabase project URL and anon key here for local Android Studio builds,
+      OR pass them securely via GitHub Actions secrets (VITE_SUPABASE_URL & VITE_SUPABASE_ANON_KEY)
+      which populate BuildConfig automatically during CI builds.
+    -->
+    <string name="supabase_url"></string>
+    <string name="supabase_anon_key"></string>
+</resources>

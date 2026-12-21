@@ -1,0 +1,63 @@
+{
+  "id": "/",
+  "name": "Zentrix CyberShield AI",
+  "short_name": "CyberShield",
+  "description": "Think Before You Click. Truecaller-style Phone Identity, AI Scam SMS/WhatsApp Detector, URL, QR & File scanner by Zentrix Digital Solutions.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050914",
+  "theme_color": "#050914",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["security", "utilities", "communication", "business"],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "params": {
+      "title": "caller_name",
+      "text": "phone",
+      "url": "shared_url"
+    }
+  },
+  "shortcuts": [
+    {
+      "name": "Phone & Caller ID",
+      "short_name": "Caller ID",
+      "description": "Check any phone number against community spam reports",
+      "url": "/?tab=caller-id"
+    },
+    {
+      "name": "Scam SMS Check",
+      "short_name": "SMS Check",
+      "description": "Analyze suspicious SMS and WhatsApp messages with AI",
+      "url": "/?tab=scam-sms"
+    },
+    {
+      "name": "Scan Website URL",
+      "short_name": "Scan URL",
+      "description": "Check a link for phishing or SSL risks",
+      "url": "/?tab=url-scanner"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Zentrix Cyber Shield AI",
+  "description": "Think Before You Click. Stay Protected with AI. Global AI-powered cybersecurity SaaS platform by Zentrix Digital Solutions for detecting phishing, scams, malicious URLs, fake payments, and suspicious QR codes.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

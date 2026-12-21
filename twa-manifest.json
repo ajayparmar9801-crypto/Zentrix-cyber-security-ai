@@ -1,0 +1,63 @@
+{
+  "packageId": "com.zentrix.cybershield",
+  "host": "ais-pre-rrv2uwdyslm5vy67mibtn2-62116456201.asia-northeast1.run.app",
+  "name": "Zentrix Cyber Shield AI",
+  "launcherName": "Cyber Shield",
+  "display": "standalone",
+  "themeColor": "#050914",
+  "navigationColor": "#050914",
+  "navigationColorDark": "#050914",
+  "navigationDividerColor": "#0f172a",
+  "navigationDividerColorDark": "#0f172a",
+  "backgroundColor": "#050914",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://ais-pre-rrv2uwdyslm5vy67mibtn2-62116456201.asia-northeast1.run.app/icons/icon-512.png",
+  "maskableIconUrl": "https://ais-pre-rrv2uwdyslm5vy67mibtn2-62116456201.asia-northeast1.run.app/icons/icon-512.png",
+  "monochromeIconUrl": "https://ais-pre-rrv2uwdyslm5vy67mibtn2-62116456201.asia-northeast1.run.app/icons/icon-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "zentrix-cybershield"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Caller ID Lookup",
+      "shortName": "Caller ID",
+      "url": "https://ais-pre-rrv2uwdyslm5vy67mibtn2-62116456201.asia-northeast1.run.app/?tab=caller-id"
+    },
+    {
+      "name": "Scan Website URL",
+      "shortName": "Scan URL",
+      "url": "https://ais-pre-rrv2uwdyslm5vy67mibtn2-62116456201.asia-northeast1.run.app/?tab=url-scanner"
+    },
+    {
+      "name": "Inspect QR Code",
+      "shortName": "QR Shield",
+      "url": "https://ais-pre-rrv2uwdyslm5vy67mibtn2-62116456201.asia-northeast1.run.app/?tab=qr-scanner"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://ais-pre-rrv2uwdyslm5vy67mibtn2-62116456201.asia-northeast1.run.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": {
+      "enabled": false
+    }
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://ais-pre-rrv2uwdyslm5vy67mibtn2-62116456201.asia-northeast1.run.app/",
+  "minSdkVersion": 21,
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "appVersion": "1.0.0"
+}
