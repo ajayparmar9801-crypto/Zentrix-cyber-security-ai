@@ -76,7 +76,7 @@ export function LandingPage({
             className="flex items-center gap-2.5 text-base font-bold tracking-tight text-white whitespace-nowrap shrink-0 font-display"
           >
             <CyberShieldEmblem size={24} />
-            <span>Zentrix Cyber Shield AI</span>
+            <span>Zentrix CyberShield X</span>
           </a>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
@@ -121,10 +121,10 @@ export function LandingPage({
                 Zentrix Digital Solutions · India &amp; Global Protection
               </p>
               <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-white leading-[1.08]">
-                Think Before You Click. Stay Protected with AI.
+                Authorized Ethical Hacking. Proactive Cyber Defense.
               </h1>
               <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
-                Detect phishing links, fraudulent SMS and WhatsApp messages, suspicious UPI payment requests, tampered QR codes, and malicious emails before losing money or account access.
+                Assess your own websites, review network configurations, validate security headers, calculate subnets, and strengthen your organization with practical defensive security tools.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button
@@ -163,7 +163,7 @@ export function LandingPage({
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#081229] via-[#0d1c3d] to-[#050914] p-8">
                   <Shield className="w-16 h-16 text-cyan-400 mb-4" />
-                  <p className="text-sm text-slate-300">Zentrix Cyber Shield AI Core</p>
+                  <p className="text-sm text-slate-300">Zentrix CyberShield X Core</p>
                 </div>
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-[#050914]/70 via-transparent to-transparent pointer-events-none" />
@@ -201,9 +201,9 @@ export function LandingPage({
         {/* Capabilities Grid */}
         <section id="capabilities" className="max-w-[1280px] mx-auto px-6 py-20 lg:py-24 space-y-12">
           <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-medium text-cyan-300">Core Protection Modules</p>
+            <p className="text-xs font-medium text-cyan-300">Professional Security Toolkit</p>
             <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Built to stop modern digital fraud across web, messaging, and payments
+              Understand your attack surface. Strengthen your defenses.
             </h2>
             <p className="text-slate-300 text-base leading-relaxed">
               Every scanner pairs deterministic structural checks with structured AI reasoning to surface actionable warning signs—without opening suspicious links in your browser.
@@ -252,7 +252,7 @@ export function LandingPage({
                   Inspect QR codes and payment handles before your camera opens them
                 </h3>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Upload any QR screenshot or scan live with your mobile camera. Zentrix Cyber Shield AI decodes the destination locally, extracts UPI payee handles, amounts, and merchant category codes, and warns you about refund or collect-request lures.
+                  Upload any QR screenshot or scan live with your mobile camera. Zentrix CyberShield X decodes the destination locally, extracts UPI payee handles, amounts, and merchant category codes, and warns you about refund or collect-request lures.
                 </p>
                 <ul className="space-y-2.5 text-sm text-slate-300">
                   <li className="flex items-center gap-2.5">
@@ -480,8 +480,8 @@ export function LandingPage({
       <footer className="border-t border-slate-800/80 bg-[#040711]">
         <div className="max-w-[1280px] mx-auto px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
           <div className="space-y-1">
-            <p className="text-slate-200 font-medium">Zentrix Cyber Shield AI · Zentrix Digital Solutions</p>
-            <p>Think Before You Click. Stay Protected with AI. India Cyber Crime Helpline: 1930 (cybercrime.gov.in)</p>
+            <p className="text-slate-200 font-medium">Zentrix CyberShield X · Zentrix Digital Solutions</p>
+            <p>Authorized testing only. Zentrix CyberShield X · Zentrix Digital Solutions</p>
           </div>
           <div className="flex items-center gap-6">
             <a href="#capabilities" className="hover:text-white transition-colors">Capabilities</a>
