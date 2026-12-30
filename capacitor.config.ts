@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.zentrix.cybershield',
-  appName: 'Zentrix CyberShield AI',
+  appName: 'Zentrix CyberShield X',
   webDir: 'dist',
   server: {
     androidScheme: 'https',
