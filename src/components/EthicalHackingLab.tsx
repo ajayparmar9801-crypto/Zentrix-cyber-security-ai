@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { authFetch, readJsonResponse } from '../lib/firebase.ts';
 import { Activity, Binary, CheckCircle2, Copy, Fingerprint, KeyRound, Network, ShieldCheck, WandSparkles } from 'lucide-react';
 
 type ToolTab = 'password' | 'hash' | 'subnet' | 'headers';
@@ -62,8 +63,8 @@ export function EthicalHackingLab() {
   const inspectUrl = async () => {
     setBusy(true); setUrlResult('');
     try {
-      const response = await fetch('/api/scans/url', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url, language: 'en' }) });
-      const data = await response.json();
+      const response = await authFetch('/api/scans/url', { method: 'POST', body: JSON.stringify({ url, language: 'en' }) });
+      const data = await readJsonResponse<Record<string, unknown> & { error?: string }>(response);
       if (!response.ok) throw new Error(data.error || 'URL scan failed. Sign in and check backend configuration.');
       setUrlResult(JSON.stringify(data, null, 2));
     } catch (error) { setUrlResult(error instanceof Error ? error.message : 'Unable to scan URL.'); }
@@ -83,7 +84,7 @@ export function EthicalHackingLab() {
       <div className="relative flex flex-col gap-3">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.2em] text-cyan-300"><ShieldCheck size={16}/> Authorized security workspace</div>
         <h2 className="text-2xl sm:text-3xl font-bold text-white">Ethical Hacking Toolkit</h2>
-        <p className="max-w-2xl text-sm leading-6 text-slate-300">Practical defensive utilities for security reviews, password hygiene, cryptographic checks and network planning. Active URL checks use the authenticated CyberShield server.</p>
+        <p className="max-w-2xl text-sm leading-6 text-slate-300">Professional defensive utilities for authorized security assessments, password hygiene, cryptographic verification, network planning and website security reviews. Active scans require a signed-in account and the CyberShield API.</p>
       </div>
     </div>
     <div className="flex flex-wrap gap-2">{tabs.map(({id,label,icon:Icon}) => <button key={id} onClick={() => setTab(id)} className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2.5 text-sm transition ${tab===id?'border-cyan-400/50 bg-cyan-400/10 text-cyan-200':'border-slate-800 bg-[#0a1427] text-slate-400 hover:text-white'}`}><Icon size={16}/>{label}</button>)}</div>
