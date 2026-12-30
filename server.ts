@@ -146,7 +146,7 @@ async function verifyWorkspaceAccess(userId: number, userEmail: string, workspac
 
 // ---------- PUBLIC ENDPOINTS ----------
 app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', service: 'Zentrix Cyber Shield AI', timestamp: new Date().toISOString() });
+  res.json({ status: 'ok', service: 'Zentrix CyberShield X', timestamp: new Date().toISOString() });
 });
 
 app.get('/api/public/plans', (_req, res) => {
@@ -2685,7 +2685,11 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+if (!process.env['VERCEL']) {
+  startServer().catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
+  });
+}
+
+export default app;
