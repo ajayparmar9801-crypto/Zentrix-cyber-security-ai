@@ -17,9 +17,9 @@ export default defineConfig(() => {
         includeAssets: ['apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'Zentrix CyberShield AI',
-          short_name: 'CyberShield',
-          description: 'Think Before You Click. Truecaller-style Phone Identity, AI Scam SMS/WhatsApp Detector, URL/QR/File scanner by Zentrix Digital Solutions.',
+          name: 'Zentrix CyberShield X',
+          short_name: 'CyberShield X',
+          description: 'Think Before You Click. Authorized defensive security toolkit for websites, networks and Android by Zentrix Digital Solutions.',
           start_url: '/',
           scope: '/',
           display: 'standalone',
