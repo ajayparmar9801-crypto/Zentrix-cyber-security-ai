@@ -42,6 +42,7 @@ import { IncomingCallOverlay } from './components/IncomingCallOverlay.tsx';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAWidgets.tsx';
 import { DeviceScanView } from './components/DeviceScanView.tsx';
 import { UnifiedIdentifierView } from './components/UnifiedIdentifierView.tsx';
+import { EthicalHackingLab } from './components/EthicalHackingLab.tsx';
 
 type NavTab =
   | 'dashboard'
@@ -54,6 +55,7 @@ type NavTab =
   | 'qr-scanner'
   | 'file-scanner'
   | 'device-scanner'
+  | 'ethical-lab'
   | 'assistant'
   | 'history'
   | 'reports'
@@ -92,6 +94,7 @@ const NAV_TITLES: Record<NavTab, string> = {
   'qr-scanner': 'QR Code Protection',
   'file-scanner': 'File Hash Analysis',
   'device-scanner': 'Device Security Audit',
+  'ethical-lab': 'Ethical Hacking Toolkit',
   assistant: 'AI Security Assistant',
   history: 'Scan History',
   reports: 'Security Reports',
@@ -244,6 +247,7 @@ export default function App() {
         { id: 'qr-scanner', label: 'QR Scanner', icon: QrCode },
         { id: 'file-scanner', label: 'File Hash Check', icon: FileSearch },
         { id: 'device-scanner', label: 'Device Scan', icon: Laptop },
+        { id: 'ethical-lab', label: 'Ethical Hacking Lab', icon: ShieldCheck },
       ],
     },
     {
@@ -494,6 +498,8 @@ export default function App() {
               onDeepScanUrl={handleInspectUrlFromOtherTool}
             />
           )}
+
+          {activeTab === 'ethical-lab' && <EthicalHackingLab />}
 
           {activeTab === 'device-scanner' && (
             <DeviceScanView
