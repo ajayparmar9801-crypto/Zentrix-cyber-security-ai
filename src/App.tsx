@@ -151,7 +151,7 @@ export default function App() {
         setActiveWorkspaceId((prev) => prev ?? json.workspaces[0].id);
       }
     } catch (err) {
-      setAccountError(err instanceof Error ? err.message : 'Unable to connect to Zentrix Cyber Shield AI API.');
+      setAccountError(err instanceof Error ? err.message : 'Unable to connect to Zentrix CyberShield X API.');
     }
   }, []);
 
@@ -197,7 +197,7 @@ export default function App() {
       <div className="min-h-screen bg-[#050914] flex items-center justify-center">
         <div className="flex items-center gap-3 text-slate-300 text-sm">
           <CyberShieldEmblem size={28} />
-          <span>Loading Zentrix Cyber Shield AI...</span>
+          <span>Loading Zentrix CyberShield X...</span>
         </div>
       </div>
     );
@@ -291,7 +291,7 @@ export default function App() {
           className="flex items-center gap-2.5 text-sm font-bold text-white whitespace-nowrap cursor-pointer font-display"
         >
           <CyberShieldEmblem size={22} />
-          <span>Zentrix Cyber Shield AI</span>
+          <span>Zentrix CyberShield X</span>
         </button>
         <button
           type="button"
