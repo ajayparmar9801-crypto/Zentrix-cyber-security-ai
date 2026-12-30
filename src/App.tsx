@@ -20,6 +20,7 @@ import {
   Search,
   Settings,
   ShieldAlert,
+  ShieldCheck,
   X,
 } from 'lucide-react';
 import { auth, authFetch, logOut, readJsonResponse } from './lib/firebase.ts';
