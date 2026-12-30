@@ -78,8 +78,8 @@ jobs:
                 "defaultConfig {",
                 "        buildConfigField \"String\", \"SUPABASE_URL\", " + gradleString(supaUrl),
                 "        buildConfigField \"String\", \"SUPABASE_ANON_KEY\", " + gradleString(supaKey)
-              ].join("\\n");
-              gradle = gradle.replace(/defaultConfig\\s*\\{/, buildConfig);
+              ].join("\n");
+              gradle = gradle.replace(/defaultConfig\s*\{/, buildConfig);
             }
             if (!gradle.includes("kotlinx-coroutines-android")) {
               gradle = gradle.replace(/dependencies\s*\{/, 'dependencies {\n    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1"');
