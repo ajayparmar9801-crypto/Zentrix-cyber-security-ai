@@ -37,7 +37,7 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Inject native-android-src files and configure Kotlin/BuildConfig
+      - name: Inject native Android sources and configure BuildConfig
         env:
           SUPABASE_URL_VAL: ${{ secrets.VITE_SUPABASE_URL }}
           SUPABASE_KEY_VAL: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
@@ -45,16 +45,13 @@ jobs:
           node -e '
             const fs = require("fs");
             const path = require("path");
-
             const srcRoot = "native-android-src";
             const dstRoot = "android/app/src/main";
 
-            // 1. Copy AndroidManifest.xml and res/values/strings.xml
             fs.copyFileSync(path.join(srcRoot, "AndroidManifest.xml"), path.join(dstRoot, "AndroidManifest.xml"));
             fs.mkdirSync(path.join(dstRoot, "res/values"), { recursive: true });
             fs.copyFileSync(path.join(srcRoot, "res/values/strings.xml"), path.join(dstRoot, "res/values/strings.xml"));
 
-            // 2. Copy Kotlin sources and remove template MainActivity.java to avoid duplicate class
             const pkgDir = path.join(dstRoot, "java/com/zentrix/cybershield");
             fs.mkdirSync(pkgDir, { recursive: true });
             const dupJava = path.join(pkgDir, "MainActivity.java");
@@ -62,45 +59,24 @@ jobs:
             fs.copyFileSync(path.join(srcRoot, "java/com/zentrix/cybershield/CyberShieldCallScreeningService.kt"), path.join(pkgDir, "CyberShieldCallScreeningService.kt"));
             fs.copyFileSync(path.join(srcRoot, "java/com/zentrix/cybershield/MainActivity.kt"), path.join(pkgDir, "MainActivity.kt"));
 
-            // 3. Enable Kotlin Gradle plugin in android/build.gradle if absent
-            const rootGradlePath = "android/build.gradle";
-            let rootGradle = fs.readFileSync(rootGradlePath, "utf8");
-            if (!rootGradle.includes("kotlin-gradle-plugin")) {
-              rootGradle = rootGradle.replace(
-                /classpath\s+[\x27"]com\.android\.tools\.build:gradle:[^\x27"]+[\x27"]/,
-                (m) => `${m}\n        classpath \x27org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.20\x27`
-              );
-              fs.writeFileSync(rootGradlePath, rootGradle);
-            }
-
-            // 4. Patch android/app/build.gradle for Kotlin, Java 21, BuildConfig, and coroutines
             const gradlePath = "android/app/build.gradle";
             let gradle = fs.readFileSync(gradlePath, "utf8");
-            if (!gradle.includes("kotlin-android") && !gradle.includes("org.jetbrains.kotlin.android")) {
-              gradle = gradle.replace(
-                /apply plugin: \x27com\.android\.application\x27/,
-                `apply plugin: \x27com.android.application\x27\napply plugin: \x27org.jetbrains.kotlin.android\x27`
-              );
+
+            // AGP 9 has built-in Kotlin support; do not apply a second Kotlin plugin.
+            if (!/compileSdk(?:Version)?\s*(?:=\s*)?\d+/.test(gradle)) {
+              gradle = gradle.replace(/android\s*\{/, "android {\n    compileSdk 36");
             }
+            if (!gradle.includes("buildConfig true") && !gradle.includes("buildConfig = true")) {
+              gradle = gradle.replace(/android\s*\{/, "android {\n    buildFeatures { buildConfig true }");
+            }
+
             const supaUrl = (process.env.SUPABASE_URL_VAL || "").replace(/"/g, "");
             const supaKey = (process.env.SUPABASE_KEY_VAL || "").replace(/"/g, "");
-            if (!gradle.includes("buildConfigField \"String\", \"SUPABASE_URL\"")) {
-              gradle = gradle.replace(
-                /defaultConfig\s*\{/,
-                `defaultConfig {\n        buildConfigField "String", "SUPABASE_URL", "\\"${supaUrl}\\""\n        buildConfigField "String", "SUPABASE_ANON_KEY", "\\"${supaKey}\\""`
-              );
-            }
-            if (!gradle.includes("buildFeatures")) {
-              gradle = gradle.replace(
-                /android\s*\{/,
-                `android {\n    buildFeatures {\n        buildConfig true\n    }\n    kotlinOptions {\n        jvmTarget = \x2721\x27\n    }`
-              );
+            if (!gradle.includes('buildConfigField "String", "SUPABASE_URL"')) {
+              gradle = gradle.replace(/defaultConfig\s*\{/, 'defaultConfig {\n        buildConfigField "String", "SUPABASE_URL", "\\\"' + supaUrl + '\\\""' + '\n        buildConfigField "String", "SUPABASE_ANON_KEY", "\\\"' + supaKey + '\\\""');
             }
             if (!gradle.includes("kotlinx-coroutines-android")) {
-              gradle = gradle.replace(
-                /dependencies\s*\{/,
-                `dependencies {\n    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1"`
-              );
+              gradle = gradle.replace(/dependencies\s*\{/, 'dependencies {\n    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1"');
             }
             fs.writeFileSync(gradlePath, gradle);
           '
